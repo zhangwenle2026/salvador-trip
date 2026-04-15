@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="version" content="salvador-v1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Salvador · Where Africa Dances in the Americas</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--lp-blue:#B71C1C;--lp-blue-dark:#7F0000;--terra:#FF8F00;--terra-light:#FFB74D;--cream:#FFF8E1;--warm-gray:#6B6560;--text-dark:#1A1A1A;--text-body:#3D3835;--gold:#FFD54F;--chapter-gap:0;--ease-out-expo:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth;font-size:16px;background:var(--cream)}
+body{font-family:'Inter',sans-serif;color:var(--text-body);line-height:1.7;background:var(--cream);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--lp-blue);text-decoration:none}
+.island-home{position:fixed;top:20px;left:20px;z-index:2000;display:flex;align-items:center;gap:8px;padding:10px 18px;background:rgba(255,255,255,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:8px;color:rgba(255,255,255,.7);font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .4s cubic-bezier(.25,.46,.45,.94);cursor:pointer}
+.island-home:hover{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.3);transform:translateX(-2px)}
+.island-home svg{width:14px;height:14px;stroke:currentColor;transition:transform .4s}
+.island-home:hover svg{transform:translateX(-3px)}
+@media(max-width:768px){.island-home{top:14px;left:14px;padding:8px 14px;font-size:10px;gap:6px}}
+.t-display{font-family:'Playfair Display',serif;font-weight:900;line-height:1.05;letter-spacing:-0.02em;color:var(--text-dark)}
+.t-body{font-family:'Libre Baskerville',serif;font-size:17px;line-height:1.85;color:var(--text-body)}
+#splash{position:fixed;inset:0;z-index:1000;background:#000;display:flex;flex-direction:column;transition:opacity .8s ease,visibility .8s ease}
+#splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.sp-carousel{position:absolute;inset:0;overflow:hidden}
+.sp-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.sp-slide.active{opacity:1}
+.sp-slide img{width:100%;height:100%;object-fit:cover;animation:sp-ken 20s ease-in-out infinite alternate}
+@keyframes sp-ken{0%{transform:scale(1.02) translate(0,0)}100%{transform:scale(1.06) translate(-0.5%,-0.5%)}}
+.sp-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.1) 30%,rgba(0,0,0,.5) 70%,rgba(0,0,0,.8) 100%);z-index:1}
+.sp-content{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;padding:env(safe-area-inset-top) 28px env(safe-area-inset-bottom)}
+.sp-topbar{display:flex;justify-content:flex-end;align-items:center;padding:24px 0 0;gap:12px}
+.sp-badge{font-family:'Inter',sans-serif;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.15)}
+.sp-lang{display:flex;gap:2px;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border-radius:16px;padding:3px;border:1px solid rgba(255,255,255,.15)}
+.sp-lang-btn{border:none;background:transparent;color:rgba(255,255,255,.7);font-family:'Inter',sans-serif;font-size:11px;font-weight:600;padding:4px 10px;border-radius:14px;cursor:pointer;transition:all .2s}
+.sp-lang-btn.active{background:var(--terra);color:#fff}
+.sp-hero{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:20px}
+.sp-eyebrow{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.sp-title{font-family:'Playfair Display',serif;font-size:clamp(52px,12vw,84px);font-weight:900;color:#fff;line-height:.95;margin-bottom:14px}
+.sp-subtitle{font-family:'Libre Baskerville',serif;font-size:15px;color:rgba(255,255,255,.75);line-height:1.6;max-width:420px}
+.sp-dots{display:flex;gap:8px;margin-top:16px}
+.sp-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s}
+.sp-dot.active{width:18px;border-radius:3px;background:#fff}
+.sp-choose{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.45);text-align:center;margin:20px 0 12px}
+.sp-plans{display:flex;gap:10px;padding:0 0 28px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sp-plans::-webkit-scrollbar{display:none}
+.sp-plan{flex:1 1 0;min-width:0;background:rgba(255,255,255,.08);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px 14px;cursor:pointer;transition:all .3s;text-align:center}
+.sp-plan:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+.sp-plan-days{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:#fff}
+.sp-plan-label{font-family:'Inter',sans-serif;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-top:2px}
+.sp-plan-desc{font-family:'Inter',sans-serif;font-size:11px;color:rgba(255,255,255,.6);margin-top:6px;line-height:1.4}
+.sp-plan-tag{display:inline-block;font-size:9px;font-weight:600;padding:3px 8px;border-radius:10px;background:var(--terra);color:#fff;margin-top:8px}
+.sp-scroll-hint{text-align:center;padding:8px 0 16px;animation:sp-bounce 2s ease-in-out infinite}
+.sp-scroll-hint svg{width:20px;height:20px;stroke:rgba(255,255,255,.4);stroke-width:2;fill:none}
+@keyframes sp-bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+#app{display:none}#app.show{display:block}
+.bleed{width:100%;height:65vh;min-height:400px;position:relative;overflow:hidden}
+.bleed img{width:100%;height:100%;object-fit:cover;animation:ken-slow 25s ease-in-out infinite alternate}
+@keyframes ken-slow{0%{transform:scale(1)}100%{transform:scale(1.04) translate(-0.3%,-0.3%)}}
+.bleed-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.65) 100%)}
+.bleed-caption{position:absolute;bottom:28px;left:28px;right:28px;z-index:2}
+.bleed-chapter{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.bleed-title{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,48px);font-weight:900;color:#fff;line-height:1.1}
+.bleed-sub{font-family:'Libre Baskerville',serif;font-size:14px;color:rgba(255,255,255,.7);margin-top:8px}
+.section{max-width:780px;margin:0 auto;padding:48px 24px}
+.section-wide{max-width:1080px;margin:0 auto;padding:48px 24px}
+.ch-eyebrow{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
+.ch-title{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,40px);font-weight:900;color:var(--text-dark);line-height:1.1;margin-bottom:20px}
+.ch-intro{font-family:'Libre Baskerville',serif;font-size:17px;line-height:1.85;color:var(--text-body);margin-bottom:32px}
+.drop-cap::first-letter{font-family:'Playfair Display',serif;float:left;font-size:68px;font-weight:900;line-height:0.8;padding:4px 10px 0 0;color:var(--lp-blue)}
+.pull-quote{border-left:3px solid var(--terra);padding:16px 0 16px 24px;margin:36px 0;background:linear-gradient(90deg,rgba(255,143,0,.04),transparent)}
+.pull-quote p{font-family:'Libre Baskerville',serif;font-style:italic;font-size:20px;line-height:1.6;color:var(--lp-blue-dark)}
+.pull-quote cite{display:block;font-family:'Inter',sans-serif;font-style:normal;font-size:11px;font-weight:600;color:var(--warm-gray);margin-top:8px;letter-spacing:1px;text-transform:uppercase}
+.fig{margin:36px 0}.fig img{width:100%;border-radius:2px}
+.fig figcaption{font-family:'Inter',sans-serif;font-size:12px;color:var(--warm-gray);margin-top:8px;letter-spacing:0.3px}
+.mustsee-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:32px 0}
+.mustsee-card{position:relative;border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:3/4;transition:transform .3s}
+.mustsee-card:hover{transform:scale(1.02)}
+.mustsee-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mustsee-card:hover img{transform:scale(1.05)}
+.mustsee-card .mc-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.75) 100%)}
+.mustsee-card .mc-info{position:absolute;bottom:14px;left:14px;right:14px}
+.mustsee-card .mc-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:var(--gold);line-height:1}
+.mustsee-card .mc-name{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#fff;margin-top:4px;line-height:1.2}
+.mustsee-card .mc-tag{font-family:'Inter',sans-serif;font-size:9px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:4px}
+.spot{padding:48px 24px;max-width:780px;margin:0 auto;border-bottom:1px solid rgba(0,0,0,.06)}
+.spot:last-child{border-bottom:none}
+.spot-header{display:flex;gap:20px;align-items:flex-start;margin-bottom:20px}
+.spot-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--terra);line-height:1;flex-shrink:0}
+.spot-meta h3{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--text-dark);line-height:1.2}
+.spot-meta .spot-tag{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--terra);margin-top:4px}
+.spot-body{font-family:'Libre Baskerville',serif;font-size:16px;line-height:1.85;color:var(--text-body);margin-bottom:20px}
+.spot-img{width:100%;border-radius:8px;margin-bottom:20px;aspect-ratio:16/9;object-fit:cover}
+.spot-info{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.spot-info-item{display:flex;align-items:center;gap:6px;font-family:'Inter',sans-serif;font-size:12px;color:var(--warm-gray);background:rgba(183,28,28,.04);padding:6px 12px;border-radius:8px}
+.spot-info-item svg{width:14px;height:14px;stroke:var(--lp-blue);stroke-width:2;fill:none}
+.plan-cover{width:100%;height:75vh;min-height:500px;position:relative;overflow:hidden}
+.plan-cover img{width:100%;height:100%;object-fit:cover}
+.plan-cover .pc-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.7) 100%)}
+.plan-cover .pc-info{position:absolute;bottom:40px;left:28px;right:28px}
+.plan-cover .pc-eyebrow{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+.plan-cover .pc-title{font-family:'Playfair Display',serif;font-size:clamp(32px,6vw,52px);font-weight:900;color:#fff;line-height:1.05;margin-top:8px}
+.plan-cover .pc-sub{font-family:'Libre Baskerville',serif;font-size:15px;color:rgba(255,255,255,.7);margin-top:10px}
+.timeline{max-width:680px;margin:0 auto;padding:40px 24px}
+.tl-day{margin-bottom:36px}
+.tl-day-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--text-dark);margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid var(--terra);display:inline-block}
+.tl-item{display:flex;gap:16px;margin-bottom:20px}
+.tl-time{flex-shrink:0;width:56px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--lp-blue);padding-top:2px}
+.tl-content{flex:1;padding-bottom:16px;border-bottom:1px solid rgba(0,0,0,.05)}
+.tl-item:last-child .tl-content{border-bottom:none}
+.tl-content h4{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--text-dark)}
+.tl-content p{font-family:'Inter',sans-serif;font-size:13px;color:var(--warm-gray);margin-top:4px;line-height:1.6}
+.tl-tip{display:inline-flex;align-items:center;gap:4px;font-family:'Inter',sans-serif;font-size:11px;color:var(--terra);font-weight:600;margin-top:6px;background:rgba(255,143,0,.06);padding:3px 8px;border-radius:6px}
+.tips-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:32px 0}
+.tip-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 16px rgba(0,0,0,.05)}
+.tip-card-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--lp-blue),var(--lp-blue-dark));display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.tip-card-icon svg{width:18px;height:18px;stroke:#fff;stroke-width:2;fill:none}
+.tip-card h4{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:6px}
+.tip-card p{font-family:'Inter',sans-serif;font-size:13px;color:var(--warm-gray);line-height:1.6}
+.pack-list{columns:2;gap:24px;margin:24px 0}
+.pack-item{display:flex;align-items:center;gap:8px;padding:6px 0;break-inside:avoid;font-family:'Inter',sans-serif;font-size:14px;color:var(--text-body);cursor:pointer}
+.pack-item input[type=checkbox]{accent-color:var(--terra);width:16px;height:16px}
+.ending{text-align:center;padding:64px 24px;background:var(--lp-blue-dark)}
+.ending .t-display{color:#fff;font-size:clamp(28px,5vw,42px);margin-bottom:16px}
+.ending p{font-family:'Libre Baskerville',serif;font-size:15px;color:rgba(255,255,255,.6);max-width:500px;margin:0 auto}
+.site-footer{text-align:center;padding:24px;font-family:'Inter',sans-serif;font-size:12px;color:var(--warm-gray);background:var(--cream)}
+.lang-switch{position:fixed;top:12px;right:12px;z-index:200;display:flex;gap:2px;background:rgba(127,0,0,.6);backdrop-filter:blur(8px);border-radius:16px;padding:3px}
+.lang-btn{border:none;background:transparent;color:rgba(255,255,255,.7);font-size:11px;font-weight:600;padding:4px 10px;border-radius:14px;cursor:pointer;transition:all .2s}
+.lang-btn.active{background:var(--terra);color:#fff}
+.page-num{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:2px;color:var(--warm-gray);text-align:center;padding:8px 0;text-transform:uppercase}
+.back-top{position:fixed;bottom:20px;right:20px;z-index:100;width:40px;height:40px;border-radius:50%;background:var(--lp-blue);color:#fff;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(183,28,28,.3);transition:transform .2s}
+.back-top:hover{transform:scale(1.1)}.back-top.show{display:flex}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s var(--ease-out-expo)}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.nav-bar{position:fixed;bottom:0;left:0;right:0;z-index:150;background:rgba(255,248,225,.92);backdrop-filter:blur(12px);border-top:1px solid rgba(0,0,0,.06);display:none;padding:6px 0 env(safe-area-inset-bottom)}
+#app.show ~ .nav-bar,.nav-bar.show{display:block}
+.nav-inner{display:flex;justify-content:space-around;max-width:500px;margin:0 auto}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 12px;cursor:pointer;transition:color .2s;color:var(--warm-gray);border:none;background:none;font-family:'Inter',sans-serif;font-size:9px;font-weight:600;letter-spacing:0.5px}
+.nav-item.active{color:var(--lp-blue)}
+.nav-item svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none}
+.plan-tabs{display:flex;justify-content:center;gap:8px;padding:20px 24px;background:var(--cream);position:sticky;top:0;z-index:50}
+.plan-tab{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;padding:8px 20px;border-radius:20px;border:1.5px solid rgba(183,28,28,.15);background:transparent;color:var(--lp-blue);cursor:pointer;transition:all .2s}
+.plan-tab.active{background:var(--lp-blue);color:#fff;border-color:var(--lp-blue)}
+.plan-page{display:none}.plan-page.active{display:block}
+.bi-sub{display:block;font-size:0.82em;opacity:0.55;margin-top:2px;font-style:italic;font-family:'Inter',sans-serif;font-weight:400}
+.pull-quote .bi-sub{font-size:0.78em;opacity:0.5}
+.bleed-title .bi-sub,.bleed-sub .bi-sub,.sp-title .bi-sub,.sp-subtitle .bi-sub,.pc-title .bi-sub{color:rgba(255,255,255,.5);font-style:normal}
+.sp-plan-desc .bi-sub,.sp-plan-tag .bi-sub,.mc-name .bi-sub,.mc-tag .bi-sub{font-size:0.8em}
+.spot-body .bi-sub,.ch-intro .bi-sub,.t-body .bi-sub{font-size:0.85em;line-height:1.7;margin-top:6px}
+.ending .bi-sub{color:rgba(255,255,255,.4)}
+#splash:not(.hide) ~ .nav-bar{display:none!important}
+@media(max-width:640px){.mustsee-grid{grid-template-columns:1fr}.tips-grid{grid-template-columns:1fr}.pack-list{columns:1}.bleed{height:50vh;min-height:300px}.plan-cover{height:60vh}.section{padding:36px 20px}.sp-plan-days{font-size:28px}.sp-plans{gap:8px}.spot-header{flex-direction:column;gap:8px}.spot-num{font-size:36px}.drop-cap::first-letter{font-size:52px}}
+</style>
+</head>
+<body>
+<a class="island-home" href="https://zhangwenle2026.github.io/" title="Back to Island"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M19 12H5M5 12l6-6M5 12l6 6"/></svg>Island</a>
+
+<div id="splash">
+  <div class="sp-carousel" id="sp-carousel">
+    <div class="sp-slide active"><img src="https://images.unsplash.com/photo-1597424216809-3ba4e58e9a94?w=1400&q=80" alt="Pelourinho colorful buildings"></div>
+    <div class="sp-slide"><img src="https://images.unsplash.com/photo-1551641506-ee5bf4cb45f1?w=1400&q=80" alt="Salvador coastline"></div>
+    <div class="sp-slide"><img src="https://images.unsplash.com/photo-1590074072786-a66914d668f1?w=1400&q=80" alt="Salvador sunset"></div>
+  </div>
+  <div class="sp-overlay"></div>
+  <div class="sp-content">
+    <div class="sp-topbar">
+      <div class="sp-badge">ISSUE 04 · ISLAND MAGAZINE</div>
+      <div class="sp-lang">
+        <button class="sp-lang-btn active" onclick="setLang('zh')">中</button>
+        <button class="sp-lang-btn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+    <div class="sp-hero">
+      <div class="sp-eyebrow">ISSUE 04 · ISLAND MAGAZINE</div>
+      <div class="sp-title">Salvador</div>
+      <div class="sp-subtitle" data-i18n="sp_subtitle">非洲灵魂，巴洛克色彩，巴伊亚的节奏永不停歇。</div>
+      <div class="sp-dots" id="sp-dots"><div class="sp-dot active"></div><div class="sp-dot"></div><div class="sp-dot"></div></div>
+    </div>
+    <div class="sp-choose" data-i18n="sp_choose">— 选择你的旅程 —</div>
+    <div class="sp-plans">
+      <div class="sp-plan" onclick="enterPlan(2)">
+        <div class="sp-plan-days" data-i18n="sp_2d_days">2天</div>
+        <div class="sp-plan-label">DAYS</div>
+        <div class="sp-plan-desc" data-i18n="sp_2d_desc">Pelourinho+海滩，紧凑精华</div>
+        <div class="sp-plan-tag" data-i18n="sp_2d_tag">首次来 Salvador</div>
+      </div>
+      <div class="sp-plan" onclick="enterPlan(3)">
+        <div class="sp-plan-days" data-i18n="sp_3d_days">3天</div>
+        <div class="sp-plan-label">DAYS</div>
+        <div class="sp-plan-desc" data-i18n="sp_3d_desc">老城+海滩+文化，舒适不赶</div>
+        <div class="sp-plan-tag" data-i18n="sp_3d_tag">最受欢迎</div>
+      </div>
+      <div class="sp-plan" onclick="enterPlan(5)">
+        <div class="sp-plan-days" data-i18n="sp_5d_days">5天</div>
+        <div class="sp-plan-label">DAYS</div>
+        <div class="sp-plan-desc" data-i18n="sp_5d_desc">全景深度，海岛·烹饪·文化全收</div>
+        <div class="sp-plan-tag" data-i18n="sp_5d_tag">深度玩家</div>
+      </div>
+    </div>
+    <div class="sp-scroll-hint"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+  </div>
+</div>
+
+<div id="app">
+<div class="lang-switch">
+  <button class="lang-btn active" onclick="setLang('zh')">中</button>
+  <button class="lang-btn" onclick="setLang('en')">EN</button>
+</div>
+
+<!-- CHAPTER 1 -->
+<div class="bleed" id="ch-city">
+  <img src="https://images.unsplash.com/photo-1597424216809-3ba4e58e9a94?w=1400&q=80" alt="Salvador Pelourinho panorama">
+  <div class="bleed-overlay"></div>
+  <div class="bleed-caption">
+    <div class="bleed-chapter" data-i18n="ch1_label">Chapter 01</div>
+    <div class="bleed-title" data-i18n="ch1_title">这座城市跳着舞</div>
+    <div class="bleed-sub" data-i18n="ch1_sub">Salvador · 非洲灵魂在美洲跳舞的地方</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="ch-intro drop-cap fade-in" data-i18n="ch1_p1">
+    萨尔瓦多是一座用鼓点计时的城市。1549年，葡萄牙人在万圣湾（Baía de Todos os Santos）的悬崖上建立了巴西的第一个首都。在之后的两百多年里（1549-1763），这里是整个葡属美洲的政治与经济中心。数以百万计的非洲奴隶从这里的港口踏上新大陆——他们带来了自己的宗教、音乐、武术和料理，让 Salvador 成为非洲以外最具非洲文化底蕴的城市。
+  </div>
+
+  <div class="pull-quote fade-in">
+    <p data-i18n="ch1_quote1">"Salvador 不是一座拥有非洲文化的巴西城市——它是一座碰巧在巴西的非洲城市。"</p>
+    <cite>— Jorge Amado, 巴伊亚作家</cite>
+  </div>
+
+  <figure class="fig fade-in">
+    <img src="https://images.unsplash.com/photo-1548963670-aaaa8f73a5e3?w=1200&q=80" alt="Pelourinho colorful street">
+    <figcaption data-i18n="ch1_fig1">Pelourinho 历史中心的彩色殖民建筑 — UNESCO 世界遗产 · Salvador, Bahia</figcaption>
+  </figure>
+
+  <div class="t-body fade-in" data-i18n="ch1_p2" style="margin-top:28px">
+    走在 Pelourinho（佩洛尼奥）的鹅卵石街道上，你会听到从每个角落传来的 Olodum 鼓声。这片被联合国教科文组织列为世界遗产的历史区，拥有拉丁美洲最大规模的殖民时期建筑群——粉红、天蓝、明黄的巴洛克教堂和联排屋沿山坡层层叠叠。Candomblé 寺庙里供奉着非洲 Orixás 神灵，Capoeira 武术圈在广场上旋转腾跃，街头的 Baiana 阿姨在炸着金黄酥脆的 Acarajé。
+  </div>
+
+  <div class="t-body fade-in" data-i18n="ch1_p3" style="margin-top:20px">
+    每年二月，Salvador 举办巴西最大的狂欢节——是的，比里约还大。超过两百万人涌入街头，跟随 Trio Elétrico（电动花车）上的 Axé 音乐乐队跳舞六天六夜。而在狂欢节之外的日子里，这座城市依然在跳舞：Barra 灯塔海滩的日落派对、Rio Vermelho 的深夜酒吧、Ribeira 半岛的周末 Samba de Roda。Salvador 用它的食物喂饱你——Moqueca 椰奶海鲜炖、Vatapá 虾酱糊、Acarajé 炸黑眼豆饼——然后用它的节奏让你忘记时间。
+  </div>
+
+  <div class="pull-quote fade-in">
+    <p data-i18n="ch1_quote2">"在 Salvador，每一天都是一场微型狂欢节。"</p>
+  </div>
+</div>
+
+<div class="page-num">— 02 —</div>
+
+<!-- CHAPTER 2: SIX MUST-SEES -->
+<div class="bleed" id="ch-spots">
+  <img src="https://images.unsplash.com/photo-1548963670-aaaa8f73a5e3?w=1400&q=80" alt="Salvador streets">
+  <div class="bleed-overlay"></div>
+  <div class="bleed-caption">
+    <div class="bleed-chapter" data-i18n="ch2_label">Chapter 02</div>
+    <div class="bleed-title" data-i18n="ch2_title">六大必去</div>
+    <div class="bleed-sub" data-i18n="ch2_sub">从彩色老城到神像湖畔，Salvador 的六张名片</div>
+  </div>
+</div>
+
+<div class="section-wide">
+  <div class="mustsee-grid fade-in">
+    <div class="mustsee-card" onclick="scrollToSpot(1)">
+      <img src="https://images.unsplash.com/photo-1597424216809-3ba4e58e9a94?w=800&q=80" alt="Pelourinho">
+      <div class="mc-overlay"></div>
+      <div class="mc-info"><div class="mc-num">01</div><div class="mc-name" data-i18n="spot1_name">佩洛尼奥 Pelourinho</div><div class="mc-tag" data-i18n="spot1_tag">UNESCO · 历史</div></div>
+    </div>
+    <div class="mustsee-card" onclick="scrollToSpot(2)">
+      <img src="https://images.unsplash.com/photo-1590074072786-a66914d668f1?w=800&q=80" alt="Elevador Lacerda">
+      <div class="mc-overlay"></div>
+      <div class="mc-info"><div class="mc-num">02</div><div class="mc-name" data-i18n="spot2_name">拉塞尔达电梯 Elevador Lacerda</div><div class="mc-tag" data-i18n="spot2_tag">Art Deco · 地标</div></div>
+    </div>
+    <div class="mustsee-card" onclick="scrollToSpot(3)">
+      <img src="https://images.unsplash.com/photo-1591625677246-9e09e2e44d43?w=800&q=80" alt="Igreja do Bonfim">
+      <div class="mc-overlay"></div>
+      <div class="mc-info"><div class="mc-num">03</div><div class="mc-name" data-i18n="spot3_name">邦菲姆教堂 Igreja do Bonfim</div><div class="mc-tag" data-i18n="spot3_tag">信仰 · 许愿丝带</div></div>
+    </div>
+    <div class="mustsee-card" onclick="scrollToSpot(4)">
+      <img src="https://images.unsplash.com/photo-1551641506-ee5bf4cb45f1?w=800&q=80" alt="Farol da Barra">
+      <div class="mc-overlay"></div>
+      <div class="mc-info"><div class="mc-num">04</div><div class="mc-name" data-i18n="spot4_name">巴拉灯塔海滩 Farol da Barra</div><div class="mc-tag" data-i18n="spot4_tag">海滩 · 日落</div></div>
+    </div>
+    <div class="mustsee-card" onclick="scrollToSpot(5)">
+      <img src="https://images.unsplash.com/photo-1580619305218-8423a7ef79b4?w=800&q=80" alt="Mercado Modelo">
+      <div class="mc-overlay"></div>
+      <div class="mc-info"><div class="mc-num">05</div><div class="mc-name" data-i18n="spot5_name">莫代洛市场 Mercado Modelo</div><div class="mc-tag" data-i18n="spot5_tag">手工艺 · Capoeira</div></div>
+    </div>
+    <div class="mustsee-card" onclick="scrollToSpot(6)">
+      <img src="https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?w=800&q=80" alt="Dique do Tororo">
+      <div class="mc-overlay"></div>
+      <div class="mc-info"><div class="mc-num">06</div><div class="mc-name" data-i18n="spot6_name">托洛洛湖 Dique do Tororó</div><div class="mc-tag" data-i18n="spot6_tag">Orixás · 城市绿洲</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- Spot details -->
+<div id="spot-details">
+<div class="spot fade-in" id="spot-1">
+  <div class="spot-header">
+    <div class="spot-num">01</div>
+    <div class="spot-meta">
+      <h3 data-i18n="spot1_title">佩洛尼奥 Pelourinho</h3>
+      <div class="spot-tag" data-i18n="spot1_tag2">UNESCO 世界遗产 · 彩色殖民建筑</div>
+    </div>
+  </div>
+  <img class="spot-img" src="https://images.unsplash.com/photo-1597424216809-3ba4e58e9a94?w=1000&q=80" alt="Pelourinho">
+  <div class="spot-body" data-i18n="spot1_body">
+    Pelourinho 是 Salvador 跳动的心脏——拉丁美洲规模最大、保存最完好的殖民时期建筑群。这片依山而建的历史区以其层层叠叠的彩色房屋闻名：粉红、天蓝、鹅黄、薄荷绿的巴洛克立面沿着陡峭的鹅卵石街道排列。广场上 Olodum 鼓乐团在排练，Capoeira 武术家在围圈对练，教堂里金碧辉煌的巴洛克祭坛闪闪发光。这里曾是殖民时期的奴隶交易中心，"Pelourinho"这个名字本身就意味着"鞭刑柱"。如今它被赋予了新生——艺术画廊、手工店、餐厅和音乐酒吧让老城焕发活力。夜幕降临后，Terreiro de Jesus 广场的灯光亮起，整个街区变成一场露天派对。
+  </div>
+  <div class="spot-info">
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="spot1_addr">Centro Histórico, Salvador, BA</span></div>
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="spot1_time">全天开放，建议 3-4 小时漫步</span></div>
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span data-i18n="spot1_price">免费（教堂/博物馆 R$5-15）</span></div>
+  </div>
+</div>
+
+<div class="spot fade-in" id="spot-2">
+  <div class="spot-header">
+    <div class="spot-num">02</div>
+    <div class="spot-meta">
+      <h3 data-i18n="spot2_title">拉塞尔达电梯 Elevador Lacerda</h3>
+      <div class="spot-tag" data-i18n="spot2_tag2">Art Deco 地标 · 连接上下城</div>
+    </div>
+  </div>
+  <img class="spot-img" src="https://images.unsplash.com/photo-1590074072786-a66914d668f1?w=1000&q=80" alt="Elevador Lacerda">
+  <div class="spot-body" data-i18n="spot2_body">
+    Salvador 是一座建在悬崖上的城市——分为上城（Cidade Alta）和下城（Cidade Baixa），落差达72米。1873年建成的拉塞尔达电梯是连接两个世界的最快通道：仅需30秒，你就能从下城的 Mercado Modelo 旁升到上城的 Praça Tomé de Souza 广场。这座 Art Deco 风格的电梯塔已成为 Salvador 最具辨识度的地标，每天运送超过3万名乘客。在电梯顶部的观景台上，万圣湾（Baía de Todos os Santos）的全景在你眼前展开——这是全世界最大的热带海湾。
+  </div>
+  <div class="spot-info">
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="spot2_addr">Praça Tomé de Souza, Centro</span></div>
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="spot2_time">周一-周六 07:00-23:00，周日 07:00-19:00</span></div>
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span data-i18n="spot2_price">R$0.15（约 ¥0.20）</span></div>
+  </div>
+</div>
+
+<div class="spot fade-in" id="spot-3">
+  <div class="spot-header">
+    <div class="spot-num">03</div>
+    <div class="spot-meta">
+      <h3 data-i18n="spot3_title">邦菲姆教堂 Igreja do Bonfim</h3>
+      <div class="spot-tag" data-i18n="spot3_tag2">许愿丝带圣地 · 巴伊亚信仰</div>
+    </div>
+  </div>
+  <img class="spot-img" src="https://images.unsplash.com/photo-1591625677246-9e09e2e44d43?w=1000&q=80" alt="Igreja do Bonfim">
+  <div class="spot-body" data-i18n="spot3_body">
+    邦菲姆教堂是 Salvador 最神圣的地方——不仅对天主教徒，也对 Candomblé 信徒。在这座18世纪的白色教堂围栏上，绑满了五颜六色的「Fita do Bonfim」许愿丝带。传统做法是：让当地人帮你绑在手腕上，打三个结，许三个愿望——当丝带自然断裂时，愿望就会实现。每年一月的「Lavagem do Bonfim」洗教堂仪式是 Salvador 最重要的宗教节日之一：数十万人穿着白衣，跟随 Baiana 女祭司从城市中心游行8公里到教堂，用香水清洗台阶——这是天主教与非洲宗教融合的极致表达。
+  </div>
+  <div class="spot-info">
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="spot3_addr">Largo do Bonfim, Ribeira 半岛</span></div>
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="spot3_time">周二-周日 06:30-12:00, 14:00-18:00</span></div>
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span data-i18n="spot3_price">免费</span></div>
+  </div>
+</div>
+
+<div class="spot fade-in" id="spot-4">
+  <div class="spot-header">
+    <div class="spot-num">04</div>
+    <div class="spot-meta">
+      <h3 data-i18n="spot4_title">巴拉灯塔海滩 Praia do Farol da Barra</h3>
+      <div class="spot-tag" data-i18n="spot4_tag2">最美日落 · 灯塔博物馆</div>
+    </div>
+  </div>
+  <img class="spot-img" src="https://images.unsplash.com/photo-1551641506-ee5bf4cb45f1?w=1000&q=80" alt="Farol da Barra">
+  <div class="spot-body" data-i18n="spot4_body">
+    Farol da Barra 是 Salvador 的标志性海滩——黑白条纹的 Santo Antônio da Barra 灯塔矗立在海角上，背后是大西洋与万圣湾交汇处的壮丽海景。这是南美洲最古老的灯塔之一（1698年），如今内部被改造为航海博物馆（Museu Náutico）。每天傍晚，整个 Salvador 的人都会涌到这里看日落——当太阳沉入海平线，灯塔被染成金色，沙滩上响起掌声和口哨声。这是 Salvador 最美的仪式。海滩本身水清沙软，有自然形成的岩石泳池，适合游泳和浮潜。
+  </div>
+  <div class="spot-info">
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="spot4_addr">Av. Oceânica, Barra, Salvador</span></div>
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="spot4_time">海滩全天，博物馆 周二-周日 09:00-18:00</span></div>
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span data-i18n="spot4_price">海滩免费，博物馆 R$20（约 ¥25）</span></div>
+  </div>
+</div>
+
+<div class="spot fade-in" id="spot-5">
+  <div class="spot-header">
+    <div class="spot-num">05</div>
+    <div class="spot-meta">
+      <h3 data-i18n="spot5_title">莫代洛市场 Mercado Modelo</h3>
+      <div class="spot-tag" data-i18n="spot5_tag2">手工艺品 · Capoeira 表演</div>
+    </div>
+  </div>
+  <img class="spot-img" src="https://images.unsplash.com/photo-1580619305218-8423a7ef79b4?w=1000&q=80" alt="Mercado Modelo">
+  <div class="spot-body" data-i18n="spot5_body">
+    Mercado Modelo 坐落在下城海滨，是 Salvador 最具历史感的市场。这座新古典主义建筑建于1861年，最初是海关大楼——地下室至今保留着当年关押奴隶的房间。如今，200多个摊位出售巴伊亚特色手工艺品：Berimbau 弓弦琴、Candomblé 念珠、彩色木雕、皮革凉鞋、椰壳工艺品。市场前的广场上每天都有 Capoeira 武术表演——伴随着 Berimbau 的嗡嗡声和鼓点，武术家们翻转腾跃，亦武亦舞。在二楼的 Camafeu de Oxóssi 餐厅，你可以一边俯瞰万圣湾一边享用地道的 Moqueca 海鲜炖。
+  </div>
+  <div class="spot-info">
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="spot5_addr">Praça Visc. de Cayru, Comércio（Elevador Lacerda 旁）</span></div>
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="spot5_time">周一-周六 09:00-19:00，周日 09:00-14:00</span></div>
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span data-i18n="spot5_price">免费入场</span></div>
+  </div>
+</div>
+
+<div class="spot fade-in" id="spot-6">
+  <div class="spot-header">
+    <div class="spot-num">06</div>
+    <div class="spot-meta">
+      <h3 data-i18n="spot6_title">托洛洛湖 Dique do Tororó</h3>
+      <div class="spot-tag" data-i18n="spot6_tag2">Orixás 神像雕塑群 · 城市绿洲</div>
+    </div>
+  </div>
+  <img class="spot-img" src="https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?w=1000&q=80" alt="Dique do Tororo">
+  <div class="spot-body" data-i18n="spot6_body">
+    在 Salvador 市中心，一个出人意料的城市湖泊等待着你。Dique do Tororó 是一座被高楼环绕的天然湖泊，湖中矗立着8尊巨大的 Orixás（非洲-巴西宗教 Candomblé 的神灵）铜雕——由巴伊亚艺术家 Tatti Moreno 创作。Oxalá（创世神）、Yemanjá（海洋女神）、Ogum（战神）、Oxóssi（狩猎神）等神灵的金色雕像从水面升起，在阳光下闪耀。环湖步道全长约1.5公里，是当地人晨跑和散步的最爱。日落时分，雕塑群的倒影在金色水面上波光粼粼——这是 Salvador 最被低估的美景之一。
+  </div>
+  <div class="spot-info">
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="spot6_addr">Dique do Tororó, Tororó, Salvador</span></div>
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="spot6_time">全天开放，建议日落前1小时到达</span></div>
+    <div class="spot-info-item"><svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span data-i18n="spot6_price">免费</span></div>
+  </div>
+</div>
+</div>
+
+<div class="page-num">— 04 —</div>
+
+<!-- CHAPTER 3: YOUR JOURNEY -->
+<div class="bleed" id="ch-journey">
+  <img src="https://images.unsplash.com/photo-1551641506-ee5bf4cb45f1?w=1400&q=80" alt="Salvador beach">
+  <div class="bleed-overlay"></div>
+  <div class="bleed-caption">
+    <div class="bleed-chapter" data-i18n="ch3_label">Chapter 03</div>
+    <div class="bleed-title" data-i18n="ch3_title">你的行程</div>
+    <div class="bleed-sub" data-i18n="ch3_sub">2天、3天或5天，量身定制</div>
+  </div>
+</div>
+
+<div class="plan-tabs">
+  <button class="plan-tab active" onclick="switchPlan(2)" data-i18n="tab_2d">2天精华</button>
+  <button class="plan-tab" onclick="switchPlan(3)" data-i18n="tab_3d">3天经典</button>
+  <button class="plan-tab" onclick="switchPlan(5)" data-i18n="tab_5d">5天深度</button>
+</div>
+
+<!-- 2-Day Plan -->
+<div class="plan-page active" id="plan-2">
+  <div class="plan-cover">
+    <img src="https://images.unsplash.com/photo-1597424216809-3ba4e58e9a94?w=1400&q=80" alt="Pelourinho">
+    <div class="pc-overlay"></div>
+    <div class="pc-info">
+      <div class="pc-eyebrow">2-DAY ITINERARY</div>
+      <div class="pc-title" data-i18n="p2_title">Weekend Escape 周末精华</div>
+      <div class="pc-sub" data-i18n="p2_sub">Pelourinho 老城与 Barra 海滩的浓缩体验</div>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="tl-day">
+      <div class="tl-day-title" data-i18n="p2_d1">Day 1 · 上下城探索</div>
+      <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-content"><h4 data-i18n="p2_d1_1t">Pelourinho 漫步</h4><p data-i18n="p2_d1_1d">从 Terreiro de Jesus 广场出发，沿 Largo do Pelourinho 向下走。参观 Igreja de São Francisco 教堂（巴伊亚最金碧辉煌的巴洛克教堂，800公斤黄金装饰）。在彩色房屋间拍照打卡。</p><div class="tl-tip" data-i18n="p2_d1_1tip">💡 上午光线最好，游客少，适合拍照</div></div></div>
+      <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-content"><h4 data-i18n="p2_d1_2t">Acarajé 午餐</h4><p data-i18n="p2_d1_2d">在 Largo do Pelourinho 广场找一位 Baiana 阿姨，点一份 Acarajé（炸黑眼豆饼，配虾酱和辣椒）。这是 Salvador 最具代表性的街头美食。</p></div></div>
+      <div class="tl-item"><div class="tl-time">14:00</div><div class="tl-content"><h4 data-i18n="p2_d1_3t">Elevador Lacerda + Mercado Modelo</h4><p data-i18n="p2_d1_3d">乘电梯下到下城（仅需30秒！），在 Mercado Modelo 逛手工艺品，看 Capoeira 表演。买一条许愿丝带（Fita do Bonfim）作纪念。</p><div class="tl-tip" data-i18n="p2_d1_3tip">💡 电梯票仅 R$0.15，是全世界最便宜的城市交通之一</div></div></div>
+      <div class="tl-item"><div class="tl-time">17:00</div><div class="tl-content"><h4 data-i18n="p2_d1_4t">Pelourinho 傍晚音乐</h4><p data-i18n="p2_d1_4d">周二晚上有 Olodum 鼓乐团在 Pelourinho 免费演出。其他晚上也常有 Samba de Roda 和 Axé 音乐现场。</p></div></div>
+      <div class="tl-item"><div class="tl-time">19:30</div><div class="tl-content"><h4 data-i18n="p2_d1_5t">晚餐：Moqueca 之夜</h4><p data-i18n="p2_d1_5d">推荐 Restaurante Yemanjá（Barra 区）或 Casa de Tereza（Pelourinho），必点 Moqueca Baiana（椰奶海鲜炖，用棕榈油炖煮），配 Farofa（木薯粉）。</p></div></div>
+    </div>
+    <div class="tl-day">
+      <div class="tl-day-title" data-i18n="p2_d2">Day 2 · Barra 海滩 + Bonfim</div>
+      <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-content"><h4 data-i18n="p2_d2_1t">Praia do Farol da Barra</h4><p data-i18n="p2_d2_1d">上午到 Barra 灯塔海滩游泳，参观灯塔内的航海博物馆。海滩有自然岩石泳池，水清且浅，适合游泳。</p><div class="tl-tip" data-i18n="p2_d2_1tip">💡 带防晒！Salvador 紫外线极强，SPF50+ 必备</div></div></div>
+      <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-content"><h4 data-i18n="p2_d2_2t">Barra 午餐</h4><p data-i18n="p2_d2_2d">沿海滩大道 Av. Oceânica 找一家海鲜餐厅，点 Vatapá 虾酱饭或 Bobó de Camarão 虾仁木薯糊。</p></div></div>
+      <div class="tl-item"><div class="tl-time">14:00</div><div class="tl-content"><h4 data-i18n="p2_d2_3t">Igreja do Bonfim</h4><p data-i18n="p2_d2_3d">Uber 前往 Ribeira 半岛，参观邦菲姆教堂。在围栏上绑一条许愿丝带，打三个结，许三个愿望。</p></div></div>
+      <div class="tl-item"><div class="tl-time">17:00</div><div class="tl-content"><h4 data-i18n="p2_d2_4t">Barra 灯塔日落</h4><p data-i18n="p2_d2_4d">回到 Farol da Barra 看日落。当太阳沉入大西洋，整个海滩都会响起掌声——这是 Salvador 最浪漫的仪式。</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 3-Day Plan -->
+<div class="plan-page" id="plan-3">
+  <div class="plan-cover">
+    <img src="https://images.unsplash.com/photo-1548963670-aaaa8f73a5e3?w=1400&q=80" alt="Salvador colorful buildings">
+    <div class="pc-overlay"></div>
+    <div class="pc-info">
+      <div class="pc-eyebrow">3-DAY ITINERARY</div>
+      <div class="pc-title" data-i18n="p3_title">Classic Journey 经典之旅</div>
+      <div class="pc-sub" data-i18n="p3_sub">老城·海滩·文化，从容不迫</div>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="tl-day">
+      <div class="tl-day-title" data-i18n="p3_d1">Day 1 · Pelourinho 老城</div>
+      <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-content"><h4 data-i18n="p3_d1_1t">同2日行程 Day 1</h4><p data-i18n="p3_d1_1d">Pelourinho 漫步 + Acarajé 午餐 + Elevador Lacerda + Mercado Modelo + 傍晚音乐 + Moqueca 晚餐。</p></div></div>
+    </div>
+    <div class="tl-day">
+      <div class="tl-day-title" data-i18n="p3_d2">Day 2 · Ribeira 半岛 + 文化深度</div>
+      <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-content"><h4 data-i18n="p3_d2_1t">Igreja do Bonfim + Ribeira</h4><p data-i18n="p3_d2_1d">上午参观邦菲姆教堂，然后沿 Ribeira 半岛海滨散步。在 Sorveteria da Ribeira 吃 Salvador 最有名的冰淇淋。</p></div></div>
+      <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-content"><h4 data-i18n="p3_d2_2t">Ribeira 海鲜午餐</h4><p data-i18n="p3_d2_2d">在 Ribeira 码头旁的小餐馆吃新鲜海鲜，推荐 Caranguejo（螃蟹）。</p></div></div>
+      <div class="tl-item"><div class="tl-time">14:00</div><div class="tl-content"><h4 data-i18n="p3_d2_3t">Dique do Tororó</h4><p data-i18n="p3_d2_3d">前往托洛洛湖，环湖散步，欣赏 Orixás 神像雕塑群。</p><div class="tl-tip" data-i18n="p3_d2_3tip">💡 日落前1小时到达，光线最美，雕塑的水中倒影绝佳</div></div></div>
+      <div class="tl-item"><div class="tl-time">17:00</div><div class="tl-content"><h4 data-i18n="p3_d2_4t">Solar do Unhão 日落</h4><p data-i18n="p3_d2_4d">前往 Museu de Arte Moderna（MAM）所在的 Solar do Unhão，这里是 Salvador 最佳日落观赏点之一。殖民时期的石砌码头，配上万圣湾的日落——绝美。</p></div></div>
+    </div>
+    <div class="tl-day">
+      <div class="tl-day-title" data-i18n="p3_d3">Day 3 · Barra 海滩 + 返程</div>
+      <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-content"><h4 data-i18n="p3_d3_1t">Barra 灯塔海滩</h4><p data-i18n="p3_d3_1d">上午在 Farol da Barra 游泳放松，参观航海博物馆。</p></div></div>
+      <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-content"><h4 data-i18n="p3_d3_2t">告别午餐</h4><p data-i18n="p3_d3_2d">在 Rio Vermelho 区的 Casa da Dinha 吃最后一份 Acarajé（被誉为 Salvador 最好的 Acarajé），或在 Paraíso Tropical 吃 Moqueca。</p></div></div>
+      <div class="tl-item"><div class="tl-time">14:00</div><div class="tl-content"><h4 data-i18n="p3_d3_3t">返程</h4><p data-i18n="p3_d3_3d">前往机场。带一瓶巴伊亚辣酱（Pimenta）和一包 Cocada（椰子糖）做纪念。</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- 5-Day Plan -->
+<div class="plan-page" id="plan-5">
+  <div class="plan-cover">
+    <img src="https://images.unsplash.com/photo-1516306580123-e6e52b1b7b5f?w=1400&q=80" alt="Salvador panoramic">
+    <div class="pc-overlay"></div>
+    <div class="pc-info">
+      <div class="pc-eyebrow">5-DAY ITINERARY</div>
+      <div class="pc-title" data-i18n="p5_title">Deep Exploration 深度探索</div>
+      <div class="pc-sub" data-i18n="p5_sub">海岛·烹饪·文化，不留遗憾</div>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="tl-day">
+      <div class="tl-day-title" data-i18n="p5_d1">Day 1 · Pelourinho 老城</div>
+      <div class="tl-item"><div class="tl-time">全天</div><div class="tl-content"><h4 data-i18n="p5_d1_1t">同3日行程 Day 1</h4><p data-i18n="p5_d1_1d">Pelourinho 深度漫步 + Elevador Lacerda + Mercado Modelo + 傍晚 Olodum 演出 + Moqueca 晚餐。</p></div></div>
+    </div>
+    <div class="tl-day">
+      <div class="tl-day-title" data-i18n="p5_d2">Day 2 · Ribeira + 文化</div>
+      <div class="tl-item"><div class="tl-time">全天</div><div class="tl-content"><h4 data-i18n="p5_d2_1t">同3日行程 Day 2</h4><p data-i18n="p5_d2_1d">Bonfim 教堂 + Ribeira 半岛 + Dique do Tororó + Solar do Unhão 日落。</p></div></div>
+    </div>
+    <div class="tl-day">
+      <div class="tl-day-title" data-i18n="p5_d3">Day 3 · Itaparica 岛一日游</div>
+      <div class="tl-item"><div class="tl-time">08:00</div><div class="tl-content"><h4 data-i18n="p5_d3_1t">渡轮前往 Itaparica</h4><p data-i18n="p5_d3_1d">从 Terminal Marítimo 乘渡轮横渡万圣湾（约50分钟），抵达巴西最大的热带岛屿之一。</p><div class="tl-tip" data-i18n="p5_d3_1tip">💡 渡轮 R$8.50/人，每30分钟一班</div></div></div>
+      <div class="tl-item"><div class="tl-time">10:00</div><div class="tl-content"><h4 data-i18n="p5_d3_2t">岛上探索</h4><p data-i18n="p5_d3_2d">在 Ponta de Areia 海滩游泳，参观殖民时期的小教堂，品尝岛上的椰子虾和烤鱼。</p></div></div>
+      <div class="tl-item"><div class="tl-time">16:00</div><div class="tl-content"><h4 data-i18n="p5_d3_3t">返回 Salvador</h4><p data-i18n="p5_d3_3d">傍晚渡轮回程，在甲板上欣赏 Salvador 天际线的日落剪影。</p></div></div>
+    </div>
+    <div class="tl-day">
+      <div class="tl-day-title" data-i18n="p5_d4">Day 4 · Praia do Forte + 海龟保护</div>
+      <div class="tl-item"><div class="tl-time">08:00</div><div class="tl-content"><h4 data-i18n="p5_d4_1t">驱车前往 Praia do Forte</h4><p data-i18n="p5_d4_1d">沿海岸公路向北约80km（1.5小时车程），抵达 Praia do Forte 度假小镇。</p></div></div>
+      <div class="tl-item"><div class="tl-time">10:00</div><div class="tl-content"><h4 data-i18n="p5_d4_2t">Projeto TAMAR 海龟保护区</h4><p data-i18n="p5_d4_2d">参观巴西最著名的海龟保护项目。这里有各种海龟的活体展示池，还能了解30年来的保护成果。</p><div class="tl-tip" data-i18n="p5_d4_2tip">💡 9-3月是海龟产卵季，运气好可以看到小海龟放归大海</div></div></div>
+      <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-content"><h4 data-i18n="p5_d4_3t">海滩午餐 + 自然泳池</h4><p data-i18n="p5_d4_3d">在 Praia do Forte 的椰子树下吃海鲜午餐，退潮时探索天然岩石泳池。</p></div></div>
+      <div class="tl-item"><div class="tl-time">17:00</div><div class="tl-content"><h4 data-i18n="p5_d4_4t">返回 Salvador</h4><p data-i18n="p5_d4_4d">傍晚回城，晚上去 Rio Vermelho 区体验 Salvador 的夜生活——酒吧、现场音乐、街头 Acarajé。</p></div></div>
+    </div>
+    <div class="tl-day">
+      <div class="tl-day-title" data-i18n="p5_d5">Day 5 · 烹饪课 + 告别</div>
+      <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-content"><h4 data-i18n="p5_d5_1t">巴伊亚烹饪课</h4><p data-i18n="p5_d5_1d">参加半日烹饪课（推荐 Cooking Salvador 或 Brasil Flavors），学做 Moqueca、Acarajé 和 Quindim（椰子蛋挞）。先去市场采购食材，然后在本地厨师指导下烹饪并享用午餐。</p><div class="tl-tip" data-i18n="p5_d5_1tip">💡 烹饪课约 R$250-350/人，含市场采购+烹饪+午餐</div></div></div>
+      <div class="tl-item"><div class="tl-time">14:00</div><div class="tl-content"><h4 data-i18n="p5_d5_2t">Barra 海滩最后一浴</h4><p data-i18n="p5_d5_2d">在 Farol da Barra 最后游一次泳，带上满满回忆。</p></div></div>
+      <div class="tl-item"><div class="tl-time">17:00</div><div class="tl-content"><h4 data-i18n="p5_d5_3t">灯塔日落告别</h4><p data-i18n="p5_d5_3d">最后一次在灯塔看日落。买一瓶 Dendê 棕榈油和巴伊亚辣酱带回家——以后在厨房里也能回味 Salvador。</p></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="page-num">— 06 —</div>
+
+<!-- CHAPTER 4: TRAVELER'S NOTES -->
+<div class="bleed" id="ch-tips">
+  <img src="https://images.unsplash.com/photo-1548963670-aaaa8f73a5e3?w=1400&q=80" alt="Salvador colorful street">
+  <div class="bleed-overlay"></div>
+  <div class="bleed-caption">
+    <div class="bleed-chapter" data-i18n="ch4_label">Chapter 04</div>
+    <div class="bleed-title" data-i18n="ch4_title">旅行者手记</div>
+    <div class="bleed-sub" data-i18n="ch4_sub">交通·季节·住宿·美食·文化·安全·语言·装备</div>
+  </div>
+</div>
+
+<div class="section-wide">
+  <div class="tips-grid fade-in">
+    <div class="tip-card">
+      <div class="tip-card-icon"><svg viewBox="0 0 24 24"><path d="M5 17H4a2 2 0 01-2-2V5a2 2 0 012-2h16a2 2 0 012 2v10a2 2 0 01-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15"/></svg></div>
+      <h4 data-i18n="tip1_title">交通</h4>
+      <p data-i18n="tip1_desc">从圣保罗飞 Salvador 约2.5小时，GOL/LATAM/Azul 都有直飞。市内 Uber 非常便宜（城区内通常 R$10-25），是最推荐的出行方式。公交系统较复杂，游客不推荐。机场到 Pelourinho 约30km，Uber 约 R$50。</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+      <h4 data-i18n="tip2_title">最佳季节</h4>
+      <p data-i18n="tip2_desc">12-3月是旺季（巴西夏天），2月是狂欢节高潮——全城沸腾！想体验狂欢节一定要提前3个月订酒店。4-5月和9-11月气候宜人、游客少、价格低，是最佳旅行时段。6-8月是雨季，但依然温暖（25°C+），阵雨来去快。</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-card-icon"><svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0h4"/></svg></div>
+      <h4 data-i18n="tip3_title">住宿</h4>
+      <p data-i18n="tip3_desc">🏛️ Pelourinho：氛围最好，步行到所有历史景点，但晚上略吵。推荐 Hotel Villa Bahia（R$500+）。🏖️ Barra：海景+便利，日落就在门口。推荐 Monte Pascoal Praia Hotel（R$300）。🎸 Rio Vermelho：本地人的夜生活区，更接地气。推荐 Airbnb（R$150/晚）。</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-card-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+      <h4 data-i18n="tip4_title">美食</h4>
+      <p data-i18n="tip4_desc">🫘 Acarajé（R$8-15）：街头必吃！炸黑眼豆饼配虾酱，辣或不辣可选。找戴白头巾的 Baiana 阿姨。🍲 Moqueca Baiana（R$60-90）：椰奶+棕榈油炖海鲜，Salvador 灵魂菜。🥥 Vatapá：虾+面包+花生+椰奶制成的浓郁酱糊，配米饭。🍮 Quindim：金黄色椰子蛋挞，甜品必点。</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-card-icon"><svg viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></div>
+      <h4 data-i18n="tip5_title">文化</h4>
+      <p data-i18n="tip5_desc">🥁 Olodum 鼓乐团：每周二晚在 Pelourinho 免费演出，Michael Jackson 的《They Don't Care About Us》MV 就是在这里拍的！🤸 Capoeira 体验课：在 Mercado Modelo 或 Forte da Capoeira 可以参加入门课（约 R$50/次）。🕯️ Candomblé：如果有机会，参加一次 Candomblé 仪式——这是了解巴伊亚灵魂的最深方式。</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-card-icon"><svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/></svg></div>
+      <h4 data-i18n="tip6_title">安全</h4>
+      <p data-i18n="tip6_desc">Pelourinho 白天很安全，但晚上偏僻小巷需注意。Barra 和 Rio Vermelho 全天较安全。不要携带贵重首饰或大量现金上街。手机放口袋里而非举着拍照走路。夜间打 Uber 比步行安全。总体上 Salvador 旅游区安全性在提升。</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-card-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+      <h4 data-i18n="tip7_title">语言</h4>
+      <p data-i18n="tip7_desc">当地说葡萄牙语，巴伊亚口音较重（语速快、元音多）。旅游区（Pelourinho、Barra）英语有限但勉强能沟通。学几句葡语会让当地人非常开心：Oi（你好）、Obrigado/a（谢谢）、Axé！（巴伊亚式的"好运/干杯"）、Tudo bem?（一切好吗？）</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+      <h4 data-i18n="tip8_title">必带装备</h4>
+      <p data-i18n="tip8_desc">👟 舒适走路鞋：Pelourinho 全是石板坡道，凉鞋会打滑！☀️ 防晒 SPF50+：赤道附近紫外线极强。💵 现金：很多小摊和 Baiana 阿姨不收卡，带些零钱。🌂 折叠伞：热带阵雨说来就来。👗 白色衣服：如果赶上 Lavagem do Bonfim 或狂欢节周五（Sexta-feira Branca），穿白衣融入人群。</p>
+    </div>
+  </div>
+</div>
+
+<div class="page-num">— 08 —</div>
+
+<!-- PACKING CHECKLIST -->
+<div class="section fade-in">
+  <div class="ch-eyebrow" data-i18n="pack_label">PACKING LIST</div>
+  <div class="ch-title" data-i18n="pack_title">行前清单</div>
+  <div class="pack-list">
+    <label class="pack-item"><input type="checkbox"><span data-i18n="pk1">🧴 SPF 50+ 防晒霜</span></label>
+    <label class="pack-item"><input type="checkbox"><span data-i18n="pk2">👟 舒适防滑走路鞋</span></label>
+    <label class="pack-item"><input type="checkbox"><span data-i18n="pk3">💵 现金（小面额）</span></label>
+    <label class="pack-item"><input type="checkbox"><span data-i18n="pk4">🩱 泳衣（海滩必备）</span></label>
+    <label class="pack-item"><input type="checkbox"><span data-i18n="pk5">🌂 折叠伞</span></label>
+    <label class="pack-item"><input type="checkbox"><span data-i18n="pk6">👗 白色衣服（节日用）</span></label>
+    <label class="pack-item"><input type="checkbox"><span data-i18n="pk7">📱 防水手机袋</span></label>
+    <label class="pack-item"><input type="checkbox"><span data-i18n="pk8">📷 相机/GoPro</span></label>
+    <label class="pack-item"><input type="checkbox"><span data-i18n="pk9">🦟 驱蚊液</span></label>
+    <label class="pack-item"><input type="checkbox"><span data-i18n="pk10">🎒 防盗小背包</span></label>
+  </div>
+</div>
+
+<!-- ENDING -->
+<div class="ending" id="sec-ending">
+  <div class="t-display" data-i18n="ending_title">Axé, Salvador.</div>
+  <p data-i18n="ending_sub">下次鼓声响起的时候，希望你正站在 Pelourinho 的石板街上，跟着节奏摇摆。</p>
+</div>
+
+<div style="height:60px"></div>
+</div><!-- end #app -->
+
+<div class="site-footer">&copy; 2026 Eric Zhangwenle</div>
+
+<!-- NAV BAR -->
+<nav class="nav-bar" id="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-item active" onclick="navTo('ch-city')"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span data-i18n="nav_city">城市</span></button>
+    <button class="nav-item" onclick="navTo('ch-spots')"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 1118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="nav_spots">景点</span></button>
+    <button class="nav-item" onclick="navTo('ch-journey')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span data-i18n="nav_journey">行程</span></button>
+    <button class="nav-item" onclick="navTo('ch-tips')"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span data-i18n="nav_tips">攻略</span></button>
+  </div>
+</nav>
+
+<!-- BACK TO TOP -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<script>
+const I18N = {
+  zh: {
+    sp_subtitle:'非洲灵魂，巴洛克色彩，巴伊亚的节奏永不停歇。',
+    sp_choose:'— 选择你的旅程 —',
+    sp_2d_days:'2天',sp_2d_desc:'Pelourinho+海滩，紧凑精华',sp_2d_tag:'首次来 Salvador',
+    sp_3d_days:'3天',sp_3d_desc:'老城+海滩+文化，舒适不赶',sp_3d_tag:'最受欢迎',
+    sp_5d_days:'5天',sp_5d_desc:'全景深度，海岛·烹饪·文化全收',sp_5d_tag:'深度玩家',
+    ch1_label:'Chapter 01',ch1_title:'这座城市跳着舞',ch1_sub:'Salvador · 非洲灵魂在美洲跳舞的地方',
+    ch1_p1:'萨尔瓦多是一座用鼓点计时的城市。1549年，葡萄牙人在万圣湾（Baía de Todos os Santos）的悬崖上建立了巴西的第一个首都。在之后的两百多年里（1549-1763），这里是整个葡属美洲的政治与经济中心。数以百万计的非洲奴隶从这里的港口踏上新大陆——他们带来了自己的宗教、音乐、武术和料理，让 Salvador 成为非洲以外最具非洲文化底蕴的城市。',
+    ch1_quote1:'"Salvador 不是一座拥有非洲文化的巴西城市——它是一座碰巧在巴西的非洲城市。"',
+    ch1_fig1:'Pelourinho 历史中心的彩色殖民建筑 — UNESCO 世界遗产 · Salvador, Bahia',
+    ch1_p2:'走在 Pelourinho（佩洛尼奥）的鹅卵石街道上，你会听到从每个角落传来的 Olodum 鼓声。这片被联合国教科文组织列为世界遗产的历史区，拥有拉丁美洲最大规模的殖民时期建筑群——粉红、天蓝、明黄的巴洛克教堂和联排屋沿山坡层层叠叠。Candomblé 寺庙里供奉着非洲 Orixás 神灵，Capoeira 武术圈在广场上旋转腾跃，街头的 Baiana 阿姨在炸着金黄酥脆的 Acarajé。',
+    ch1_p3:'每年二月，Salvador 举办巴西最大的狂欢节——是的，比里约还大。超过两百万人涌入街头，跟随 Trio Elétrico（电动花车）上的 Axé 音乐乐队跳舞六天六夜。而在狂欢节之外的日子里，这座城市依然在跳舞：Barra 灯塔海滩的日落派对、Rio Vermelho 的深夜酒吧、Ribeira 半岛的周末 Samba de Roda。Salvador 用它的食物喂饱你——Moqueca 椰奶海鲜炖、Vatapá 虾酱糊、Acarajé 炸黑眼豆饼——然后用它的节奏让你忘记时间。',
+    ch1_quote2:'"在 Salvador，每一天都是一场微型狂欢节。"',
+    ch2_label:'Chapter 02',ch2_title:'六大必去',ch2_sub:'从彩色老城到神像湖畔，Salvador 的六张名片',
+    spot1_name:'佩洛尼奥 Pelourinho',spot1_tag:'UNESCO · 历史',
+    spot2_name:'拉塞尔达电梯 Elevador Lacerda',spot2_tag:'Art Deco · 地标',
+    spot3_name:'邦菲姆教堂 Igreja do Bonfim',spot3_tag:'信仰 · 许愿丝带',
+    spot4_name:'巴拉灯塔海滩 Farol da Barra',spot4_tag:'海滩 · 日落',
+    spot5_name:'莫代洛市场 Mercado Modelo',spot5_tag:'手工艺 · Capoeira',
+    spot6_name:'托洛洛湖 Dique do Tororó',spot6_tag:'Orixás · 城市绿洲',
+    spot1_title:'佩洛尼奥 Pelourinho',spot1_tag2:'UNESCO 世界遗产 · 彩色殖民建筑',
+    spot1_body:'Pelourinho 是 Salvador 跳动的心脏——拉丁美洲规模最大、保存最完好的殖民时期建筑群。这片依山而建的历史区以其层层叠叠的彩色房屋闻名：粉红、天蓝、鹅黄、薄荷绿的巴洛克立面沿着陡峭的鹅卵石街道排列。广场上 Olodum 鼓乐团在排练，Capoeira 武术家在围圈对练，教堂里金碧辉煌的巴洛克祭坛闪闪发光。',
+    spot1_addr:'Centro Histórico, Salvador, BA',spot1_time:'全天开放，建议 3-4 小时漫步',spot1_price:'免费（教堂/博物馆 R$5-15）',
+    spot2_title:'拉塞尔达电梯 Elevador Lacerda',spot2_tag2:'Art Deco 地标 · 连接上下城',
+    spot2_body:'Salvador 是一座建在悬崖上的城市——分为上城（Cidade Alta）和下城（Cidade Baixa），落差达72米。1873年建成的拉塞尔达电梯是连接两个世界的最快通道：仅需30秒，你就能从下城升到上城。',
+    spot2_addr:'Praça Tomé de Souza, Centro',spot2_time:'周一-周六 07:00-23:00，周日 07:00-19:00',spot2_price:'R$0.15（约 ¥0.20）',
+    spot3_title:'邦菲姆教堂 Igreja do Bonfim',spot3_tag2:'许愿丝带圣地 · 巴伊亚信仰',
+    spot3_body:'邦菲姆教堂是 Salvador 最神圣的地方。在围栏上绑满了五颜六色的「Fita do Bonfim」许愿丝带。让当地人帮你绑在手腕上，打三个结，许三个愿望——当丝带自然断裂时，愿望就会实现。',
+    spot3_addr:'Largo do Bonfim, Ribeira 半岛',spot3_time:'周二-周日 06:30-12:00, 14:00-18:00',spot3_price:'免费',
+    spot4_title:'巴拉灯塔海滩 Praia do Farol da Barra',spot4_tag2:'最美日落 · 灯塔博物馆',
+    spot4_body:'Farol da Barra 是 Salvador 的标志性海滩——黑白条纹的灯塔矗立在海角上。每天傍晚整个 Salvador 的人都会涌到这里看日落——当太阳沉入海平线，沙滩上响起掌声和口哨声。',
+    spot4_addr:'Av. Oceânica, Barra, Salvador',spot4_time:'海滩全天，博物馆 周二-周日 09:00-18:00',spot4_price:'海滩免费，博物馆 R$20（约 ¥25）',
+    spot5_title:'莫代洛市场 Mercado Modelo',spot5_tag2:'手工艺品 · Capoeira 表演',
+    spot5_body:'Mercado Modelo 坐落在下城海滨，200多个摊位出售巴伊亚特色手工艺品。市场前广场上每天都有 Capoeira 武术表演。',
+    spot5_addr:'Praça Visc. de Cayru, Comércio',spot5_time:'周一-周六 09:00-19:00，周日 09:00-14:00',spot5_price:'免费入场',
+    spot6_title:'托洛洛湖 Dique do Tororó',spot6_tag2:'Orixás 神像雕塑群 · 城市绿洲',
+    spot6_body:'湖中矗立着8尊巨大的 Orixás 铜雕——Oxalá、Yemanjá、Ogum 等神灵的金色雕像从水面升起，在阳光下闪耀。',
+    spot6_addr:'Dique do Tororó, Tororó, Salvador',spot6_time:'全天开放，建议日落前1小时到达',spot6_price:'免费',
+    ch3_label:'Chapter 03',ch3_title:'你的行程',ch3_sub:'2天、3天或5天，量身定制',
+    tab_2d:'2天精华',tab_3d:'3天经典',tab_5d:'5天深度',
+    ch4_label:'Chapter 04',ch4_title:'旅行者手记',ch4_sub:'交通·季节·住宿·美食·文化·安全·语言·装备',
+    tip1_title:'交通',tip1_desc:'圣保罗飞2.5h，市内 Uber 便宜（R$10-25），机场到 Pelourinho 约 R$50。',
+    tip2_title:'最佳季节',tip2_desc:'12-3月旺季，2月狂欢节高潮。4-5月和9-11月最佳。6-8月雨季但温暖。',
+    tip3_title:'住宿',tip3_desc:'Pelourinho 氛围好 / Barra 海景 / Rio Vermelho 本地风情。',
+    tip4_title:'美食',tip4_desc:'Acarajé 街头必吃 / Moqueca 椰奶海鲜炖 / Vatapá 虾酱糊 / Quindim 椰子蛋挞。',
+    tip5_title:'文化',tip5_desc:'Olodum 鼓乐团 / Capoeira 体验课 / Candomblé 仪式。',
+    tip6_title:'安全',tip6_desc:'Pelourinho 白天安全，晚上结伴。Uber 比步行安全。不带贵重物品。',
+    tip7_title:'语言',tip7_desc:'当地葡语口音较重，旅游区英语有限。学几句：Oi / Obrigado/a / Axé!',
+    tip8_title:'必带装备',tip8_desc:'舒适走路鞋 + 防晒SPF50+ + 现金 + 折叠伞 + 白色衣服（节日）。',
+    pack_label:'PACKING LIST',pack_title:'行前清单',
+    nav_city:'城市',nav_spots:'景点',nav_journey:'行程',nav_tips:'攻略',
+    ending_title:'Axé, Salvador.',ending_sub:'下次鼓声响起的时候，希望你正站在 Pelourinho 的石板街上，跟着节奏摇摆。'
+  },
+  en: {
+    sp_subtitle:'African soul, baroque colors, Bahia\'s rhythm never stops.',
+    sp_choose:'— Choose Your Journey —',
+    sp_2d_days:'2 Days',sp_2d_desc:'Pelourinho + beach, compact highlights',sp_2d_tag:'First time in Salvador',
+    sp_3d_days:'3 Days',sp_3d_desc:'Old town + beach + culture, no rush',sp_3d_tag:'Most Popular',
+    sp_5d_days:'5 Days',sp_5d_desc:'Full immersion: islands, cooking, culture',sp_5d_tag:'Deep Explorer',
+    ch1_label:'Chapter 01',ch1_title:'This City Dances',ch1_sub:'Salvador · Where Africa Dances in the Americas',
+    ch1_p1:'Salvador is a city that keeps time by drumbeats. In 1549, the Portuguese built Brazil\'s first capital on the cliffs above the Bay of All Saints. For over two centuries (1549-1763), it was the political and economic center of Portuguese America. Millions of enslaved Africans arrived through its ports — bringing their religions, music, martial arts, and cuisine, making Salvador the most African city outside Africa.',
+    ch1_quote1:'"Salvador is not a Brazilian city with African culture — it\'s an African city that happens to be in Brazil."',
+    ch1_fig1:'Colorful colonial buildings in Pelourinho — UNESCO World Heritage · Salvador, Bahia',
+    ch1_p2:'Walking through the cobblestone streets of Pelourinho, you\'ll hear Olodum drums from every corner. This UNESCO World Heritage district boasts Latin America\'s largest collection of colonial-era buildings — pink, sky-blue, and bright yellow baroque churches and townhouses cascade down the hillside.',
+    ch1_p3:'Every February, Salvador hosts Brazil\'s biggest carnival — yes, bigger than Rio\'s. Over two million people flood the streets, dancing for six days and six nights behind Trio Elétrico music trucks. And beyond carnival, this city never stops dancing.',
+    ch1_quote2:'"In Salvador, every day is a mini carnival."',
+    ch2_label:'Chapter 02',ch2_title:'Six Must-Sees',ch2_sub:'From the colorful old town to the sacred lake — Salvador\'s six calling cards',
+    spot1_name:'Pelourinho',spot1_tag:'UNESCO · Heritage',
+    spot2_name:'Elevador Lacerda',spot2_tag:'Art Deco · Landmark',
+    spot3_name:'Igreja do Bonfim',spot3_tag:'Faith · Wish Ribbons',
+    spot4_name:'Farol da Barra Beach',spot4_tag:'Beach · Sunset',
+    spot5_name:'Mercado Modelo',spot5_tag:'Crafts · Capoeira',
+    spot6_name:'Dique do Tororó',spot6_tag:'Orixás · Urban Oasis',
+    spot1_title:'Pelourinho',spot1_tag2:'UNESCO World Heritage · Colorful Colonial District',
+    spot1_body:'Pelourinho is Salvador\'s beating heart — Latin America\'s largest and best-preserved colonial-era architectural ensemble.',
+    spot1_addr:'Centro Histórico, Salvador, BA',spot1_time:'Open all day, allow 3-4 hours',spot1_price:'Free (churches/museums R$5-15)',
+    spot2_title:'Elevador Lacerda',spot2_tag2:'Art Deco Landmark · Connecting Upper and Lower City',
+    spot2_body:'Salvador is a city built on a cliff — divided into Upper City and Lower City, with a 72-meter drop. The 1873 Lacerda Elevator bridges both worlds in just 30 seconds.',
+    spot2_addr:'Praça Tomé de Souza, Centro',spot2_time:'Mon-Sat 07:00-23:00, Sun 07:00-19:00',spot2_price:'R$0.15 (~$0.03)',
+    spot3_title:'Igreja do Bonfim',spot3_tag2:'Wish Ribbon Shrine · Bahian Faith',
+    spot3_body:'The most sacred place in Salvador. Colorful "Fita do Bonfim" wish ribbons cover the fence. Tie one around your wrist, make three knots and three wishes — when the ribbon naturally breaks, your wishes come true.',
+    spot3_addr:'Largo do Bonfim, Ribeira',spot3_time:'Tue-Sun 06:30-12:00, 14:00-18:00',spot3_price:'Free',
+    spot4_title:'Farol da Barra Beach',spot4_tag2:'Best Sunset · Lighthouse Museum',
+    spot4_body:'Salvador\'s iconic beach — the black-and-white striped lighthouse stands on the headland. Every evening, all of Salvador gathers here to watch the sunset, erupting in applause as the sun dips below the horizon.',
+    spot4_addr:'Av. Oceânica, Barra, Salvador',spot4_time:'Beach all day, museum Tue-Sun 09:00-18:00',spot4_price:'Beach free, museum R$20 (~$4)',
+    spot5_title:'Mercado Modelo',spot5_tag2:'Handicrafts · Capoeira Shows',
+    spot5_body:'Located on the waterfront of the Lower City, with 200+ stalls selling Bahian handicrafts. Daily Capoeira performances in the plaza.',
+    spot5_addr:'Praça Visc. de Cayru, Comércio',spot5_time:'Mon-Sat 09:00-19:00, Sun 09:00-14:00',spot5_price:'Free admission',
+    spot6_title:'Dique do Tororó',spot6_tag2:'Orixás Sculpture Park · Urban Oasis',
+    spot6_body:'Eight giant bronze Orixás sculptures rise from the lake waters — Oxalá, Yemanjá, Ogum and more shimmer golden in the sunlight.',
+    spot6_addr:'Dique do Tororó, Tororó, Salvador',spot6_time:'Open all day, arrive 1h before sunset',spot6_price:'Free',
+    ch3_label:'Chapter 03',ch3_title:'Your Journey',ch3_sub:'2, 3, or 5 days — tailored for you',
+    tab_2d:'2-Day Essential',tab_3d:'3-Day Classic',tab_5d:'5-Day Deep',
+    ch4_label:'Chapter 04',ch4_title:"Traveler's Notes",ch4_sub:'Transport · Season · Stay · Food · Culture · Safety · Language · Gear',
+    tip1_title:'Getting There',tip1_desc:'Fly from São Paulo ~2.5h. Uber is cheap in town (R$10-25). Airport to Pelourinho ~R$50.',
+    tip2_title:'Best Season',tip2_desc:'Dec-Mar peak season, Feb carnival climax. Apr-May & Sep-Nov ideal. Jun-Aug rainy but warm.',
+    tip3_title:'Where to Stay',tip3_desc:'Pelourinho for atmosphere / Barra for ocean views / Rio Vermelho for local vibe.',
+    tip4_title:'Must-Eat Food',tip4_desc:'Acarajé (street food) / Moqueca (coconut seafood stew) / Vatapá / Quindim (coconut tart).',
+    tip5_title:'Culture',tip5_desc:'Olodum drums / Capoeira classes / Candomblé ceremonies.',
+    tip6_title:'Safety',tip6_desc:'Pelourinho safe by day, go with company at night. Uber safer than walking. Don\'t flash valuables.',
+    tip7_title:'Language',tip7_desc:'Local Portuguese accent is strong. Limited English in tourist areas. Learn: Oi / Obrigado/a / Axé!',
+    tip8_title:'Packing',tip8_desc:'Comfy walking shoes + SPF50+ sunscreen + cash + folding umbrella + white clothes (festivals).',
+    pack_label:'PACKING LIST',pack_title:'Pre-Trip Checklist',
+    nav_city:'City',nav_spots:'Spots',nav_journey:'Journey',nav_tips:'Tips',
+    ending_title:'Axé, Salvador.',ending_sub:'Next time the drums beat, may you be swaying on the cobblestones of Pelourinho.'
+  }
+};
+
+let curLang = 'zh';
+function setLang(lang) {
+  curLang = lang;
+  const dict = I18N[lang] || I18N.zh;
+  const altDict = lang === 'zh' ? I18N.en : I18N.zh;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    const primary = dict[key] || '';
+    const secondary = altDict[key] || '';
+    if (!primary) return;
+    const isShort = el.closest('.nav-item,.sp-plan-tag,.mc-tag,.spot-info-item,.sp-plan-label,.sp-badge,.page-num,.sp-dot,.pack-item,.tl-tip');
+    if (isShort) {
+      el.textContent = primary;
+    } else {
+      el.innerHTML = primary + '<span class="bi-sub">' + secondary + '</span>';
+    }
+  });
+  document.querySelectorAll('.lang-btn,.sp-lang-btn').forEach(b => {
+    b.classList.toggle('active', (lang === 'zh' && b.textContent.trim() === '中') || (lang === 'en' && b.textContent.trim() === 'EN'));
+  });
+}
+setLang('zh');
+
+// SPLASH CAROUSEL
+let spIdx = 0, spTimer;
+function spGo(i) {
+  const slides = document.querySelectorAll('.sp-slide');
+  const dots = document.querySelectorAll('.sp-dot');
+  slides.forEach((s, j) => s.classList.toggle('active', j === i));
+  dots.forEach((d, j) => d.classList.toggle('active', j === i));
+  spIdx = i;
+}
+function spAuto() { spTimer = setInterval(() => { const n = document.querySelectorAll('.sp-slide').length; spGo((spIdx + 1) % n); }, 5000); }
+spAuto();
+
+// ENTER FROM SPLASH
+function enterPlan(days) {
+  clearInterval(spTimer);
+  document.getElementById('splash').classList.add('hide');
+  document.getElementById('app').classList.add('show');
+  document.getElementById('nav-bar').classList.add('show');
+  setTimeout(() => { switchPlan(days); }, 300);
+}
+
+// PLAN TABS
+function switchPlan(days) {
+  document.querySelectorAll('.plan-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.plan-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.plan-tab').forEach(t => {
+    if (t.textContent.includes(days)) t.classList.add('active');
+  });
+  const page = document.getElementById('plan-' + days);
+  if (page) page.classList.add('active');
+  const ch = document.getElementById('ch-journey');
+  if (ch) ch.scrollIntoView({ behavior: 'smooth' });
+}
+
+// SCROLL TO SPOT
+function scrollToSpot(n) {
+  const el = document.getElementById('spot-' + n);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// NAV
+function navTo(id) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+}
+
+// SCROLL ANIMATIONS
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// BACK TO TOP
+window.addEventListener('scroll', () => {
+  document.getElementById('backTop').classList.toggle('show', window.scrollY > 600);
+});
+
+// SPLASH SCROLL TO ENTER
+let splashScrolled = false;
+window.addEventListener('wheel', (e) => {
+  if (splashScrolled) return;
+  const splash = document.getElementById('splash');
+  if (!splash.classList.contains('hide') && e.deltaY > 30) {
+    splashScrolled = true;
+    clearInterval(spTimer);
+    splash.classList.add('hide');
+    document.getElementById('app').classList.add('show');
+    document.getElementById('nav-bar').classList.add('show');
+  }
+}, { passive: true });
+
+let touchStartY = 0;
+window.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
+window.addEventListener('touchend', (e) => {
+  if (splashScrolled) return;
+  const splash = document.getElementById('splash');
+  if (!splash.classList.contains('hide') && touchStartY - e.changedTouches[0].clientY > 50) {
+    splashScrolled = true;
+    clearInterval(spTimer);
+    splash.classList.add('hide');
+    document.getElementById('app').classList.add('show');
+    document.getElementById('nav-bar').classList.add('show');
+  }
+}, { passive: true });
+</script>
+</body>
+</html>
